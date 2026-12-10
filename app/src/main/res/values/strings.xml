@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">HTA Pro</string>
+    <string name="brand_studio">AppForge Studio</string>
+    <string name="nav_projects">Projects</string>
+    <string name="nav_templates">Templates</string>
+    <string name="nav_builds">Builds</string>
+    <string name="nav_settings">Settings</string>
+    <string name="quick_build_title">Quick Build</string>
+    <string name="new_project_button">New Project</string>
+    <string name="wizard_next">Continue</string>
+    <string name="wizard_back">Back</string>
+    <string name="build_apk">Build APK</string>
+    <string name="build_aab">Build AAB</string>
+    <string name="build_both">Build APK + AAB</string>
+    <string name="export_bundle">Export Gradle Bundle (.zip)</string>
+    <string name="test_live_runner">Launch Live Runner</string>
+    <string name="error_invalid_package">Enter a valid Android package name (e.g. com.company.myapp).</string>
+    <string name="error_invalid_version_code">Version code must be a positive integer.</string>
+    <string name="error_invalid_url">Enter a valid http:// or https:// website URL.</string>
+</resources>

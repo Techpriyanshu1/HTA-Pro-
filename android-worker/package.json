@@ -1,0 +1,13 @@
+{
+  "name": "hta-pro-android-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/worker.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "sharp": "^0.33.5"
+  }
+}

@@ -1,0 +1,46 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - DATA_DIR=/data
+      - ARTIFACTS_DIR=/data/artifacts
+      - WORKER_SECRET=${WORKER_SECRET:-change-me-worker-secret}
+      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-100}
+    volumes:
+      - htapro_data:/data
+    restart: unless-stopped
+
+  android-worker:
+    build:
+      context: .
+      dockerfile: android-worker/Dockerfile
+    depends_on:
+      - backend
+    environment:
+      - BACKEND_URL=http://backend:4000
+      - WORKER_SECRET=${WORKER_SECRET:-change-me-worker-secret}
+      - KEYSTORE_DIR=/data/keystores
+      - ARTIFACTS_DIR=/data/artifacts
+      - BUILD_TIMEOUT_MS=${BUILD_TIMEOUT_MS:-300000}
+      - DEFAULT_KEYSTORE_PASS=${DEFAULT_KEYSTORE_PASS:-change-me-keystore-pass}
+    volumes:
+      - htapro_data:/data
+    restart: unless-stopped
+
+  web-frontend:
+    build:
+      context: .
+      dockerfile: web-frontend/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  htapro_data:

@@ -1,0 +1,6 @@
+{
+  "name": "HTA Pro",
+  "description": "Convert websites, HTML/CSS/JS code, ZIP archives, and project folders into signed Android APKs and AABs with the native window.FreeApp bridge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
